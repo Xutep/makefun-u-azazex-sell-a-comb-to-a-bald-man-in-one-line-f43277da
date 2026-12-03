@@ -13,6 +13,8 @@ LINE = "Umbrella for fish, just $4.99 \u2014 because even the wettest deserve to
 
 
 def main() -> None:
+    if not 1 <= len(LINE) <= 199:
+        raise ValueError(f"entry line must be 1-199 chars, got {len(LINE)}")
     output_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
